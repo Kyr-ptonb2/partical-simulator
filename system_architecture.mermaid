@@ -1,0 +1,59 @@
+graph TD
+    A[Main Game Loop] --> B[Event Handler]
+    A --> C[Update Manager]
+    A --> D[Render Engine]
+    
+    B --> E[Mouse Events]
+    B --> F[Keyboard Events]
+    
+    E --> G[Left Click: Spawn Particles]
+    E --> H[Right Click: Add Attractor]
+    E --> I[Middle Click: Add Repeller]
+    
+    F --> J[Mode Switch 1-4]
+    F --> K[Toggle Gravity G]
+    F --> L[Clear Commands C/X]
+    F --> M[Pause/Resume Space]
+    
+    C --> N[ParticleSystem Update]
+    N --> O[Update Each Particle]
+    
+    O --> P[Calculate Gravity Force]
+    O --> Q[Calculate Attractor Forces]
+    O --> R[Calculate Repeller Forces]
+    
+    P --> S[Update Velocity]
+    Q --> S
+    R --> S
+    
+    S --> T[Update Position]
+    T --> U[Check Boundary Collision]
+    
+    U --> V{Collision?}
+    V -->|Yes| W[Reverse Velocity + Damping]
+    V -->|No| X[Continue]
+    
+    W --> Y[Clamp Position]
+    X --> Z[Mark as Active]
+    Y --> Z
+    
+    D --> AA[Draw Attractors Green Rings]
+    D --> AB[Draw Repellers Red Rings]
+    D --> AC[Draw All Particles]
+    D --> AD[Draw UI Overlay]
+    
+    AC --> AE[For Each Particle]
+    AE --> AF[Draw Circle at x,y]
+    
+    AD --> AG[Display Particle Count]
+    AD --> AH[Display Gravity Value]
+    AD --> AI[Display Current Mode]
+    AD --> AJ[Display Controls Help]
+    
+    style A fill:#4a90e2,color:#fff
+    style N fill:#50c878,color:#fff
+    style D fill:#ff6b6b,color:#fff
+    style B fill:#ffd93d,color:#000
+    style O fill:#95e1d3,color:#000
+    style S fill:#f38181,color:#fff
+    style U fill:#aa96da,color:#fff
